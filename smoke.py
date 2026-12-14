@@ -13,12 +13,19 @@ import tempfile
 import time
 from pathlib import Path
 
-os.environ.setdefault("DELIVER_SECRET", "smoke-secret")
-os.environ.setdefault("DELIVER_BASE", "http://127.0.0.1:8000")
+os.environ["DELIVER_SECRET"] = "smoke-secret"
+os.environ["DELIVER_BASE"] = "http://127.0.0.1:8000"
 os.environ.setdefault("FIVESIM_TOKEN", "smoke-token")
 os.environ.setdefault("SMS_PROVIDER", "5sim")
 
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 checks: list[str] = []
+
 
 
 def ok(label: str) -> None:
