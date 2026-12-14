@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.txt  text eol=lf
+
+# Windows 批处理保持 CRLF
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# 打包产物按二进制处理
+*.zip  binary
+*.db   binary

@@ -1,0 +1,48 @@
+# ---- 依赖 ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- 配置与密钥 ----
+.env
+.env.*
+!.env.example
+*.key
+secrets.*
+
+# ---- 运行时数据（含隐私，绝不入库）----
+data/
+!data/proxies.txt.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.jsonl
+*.zip
+
+# ---- 日志与临时 ----
+.build/
+*.log
+*.tmp
+tmp/
+temp/
+
+# ---- 编辑器 ----
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ---- 模型输出 ----
+orchestrator/*.md

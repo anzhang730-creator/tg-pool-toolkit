@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax check
+        run: python -m compileall -q .
+
+      - name: Smoke test
+        env:
+          DELIVER_SECRET: ci-test-secret
+          DELIVER_BASE: http://127.0.0.1:8000
+          FIVESIM_TOKEN: ci-dummy-token
+          SMS_PROVIDER: 5sim
+        run: python smoke.py
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for leaked credentials
+        run: |
+          set +e
+          patterns='sk-[A-Za-z0-9]{20,}|[A-Za-z0-9]{32}\b.*key|api_key\s*=\s*["\x27][A-Za-z0-9]{16,}'
+          hits=$(grep -rEn "$patterns" --include='*.py' --include='*.md' . \
+                 | grep -v '.env.example' \
+                 | grep -v 'os.environ' \
+                 | grep -v 'github.com' || true)
+          if [ -n "$hits" ]; then
+            echo "::error::检测到疑似硬编码凭据"
+            echo "$hits"
+            exit 1
+          fi
+          echo "未发现硬编码凭据"
