@@ -81,7 +81,7 @@
 ### 安装
 
 ```bash
-git clone https://github.com/<your-name>/tg-pool-toolkit.git
+git clone https://github.com/anzhang730-creator/tg-pool-toolkit.git
 cd tg-pool-toolkit
 python -m venv .venv
 .venv\Scripts\activate          # Windows
